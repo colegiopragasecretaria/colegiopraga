@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nosotros</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="icon" type="image/png" href="../assets/images/logocolegio.png" />
+    <style>
+      :root {
+        --bg-soft: #f5f7fa;
+        --text: #444;
+        --brand: #0d47a1;
+        --brand-2: #1565c0;
+        --radius: 12px;
+      }
+
+      /* =====================
+         CONTENEDOR PRINCIPAL
+      ====================== */
+      .quienes-container {
+        max-width: 1100px;
+        margin: 4rem auto;
+        padding: 2rem;
+        background: var(--bg-soft);
+        border-radius: var(--radius);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .quienes-container h1 {
+        font-size: 2rem;
+        color: var(--brand);
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .quienes-container p {
+        margin-bottom: 1rem;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      /* =====================
+         KPIs
+      ====================== */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+      .kpi {
+        background: white;
+        padding: 1rem;
+        border-radius: var(--radius);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+      .kpi .num {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--brand-2);
+      }
+      .kpi .label {
+        font-size: 0.95rem;
+        color: #666;
+      }
+
+      /* =====================
+         TABS
+      ====================== */
+      .tabs {
+        margin: 2rem 0;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+      .tablist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 1rem;
+        border-bottom: 1px solid #ddd;
+      }
+      .tablist button {
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        background: #eee;
+        font-weight: 600;
+      }
+      .tablist button[aria-selected="true"] {
+        background: var(--brand);
+        color: white;
+      }
+      .tabpanel {
+        display: none;
+        padding: 1.5rem;
+      }
+      .tabpanel.active {
+        display: block;
+      }
+
+      /* =====================
+         GALERÍA
+      ====================== */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+      .gallery img {
+        width: 100%;
+        border-radius: var(--radius);
+        object-fit: cover;
+        height: 160px;
+      }
+
+      /* =====================
+         BOTÓN
+      ====================== */
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        background: var(--brand);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        text-align: center;
+      }
+      .btn:hover {
+        background: var(--brand-2);
+      }
+
+      /* =====================
+         DROPDOWN
+      ====================== */
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        min-width: 180px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        z-index: 1000;
+      }
+      .dropdown-content a {
+        display: block;
+        padding: 10px 14px;
+        color: #333;
+        text-decoration: none;
+      }
+      .dropdown-content a:hover {
+        background-color: #f1f1f1;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      /* =====================
+         RESPONSIVIDAD
+      ====================== */
+      header .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+      }
+      .menu {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .burger {
+        display: none;
+        background: none;
+        border: none;
+      }
+
+      /* Versión móvil */
+      @media (max-width: 768px) {
+        .menu {
+          display: none;
+          flex-direction: column;
+          background: white;
+          position: absolute;
+          top: 70px;
+          right: 10px;
+          width: 200px;
+          padding: 1rem;
+          border-radius: var(--radius);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .menu.show {
+          display: flex;
+        }
+        .burger {
+          display: block;
+        }
+        .quienes-container {
+          margin: 2rem 1rem;
+          padding: 1.5rem;
+        }
+        .gallery img {
+          height: 120px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container nav">
+        <a
+          class="brand"
+          href="../index.html"
+          aria-label="Colegio Praga - Inicio"
+        >
+          <img src="assets/logo.svg" alt="" />
+          <div>
+            <div class="brand-title">Colegio Praga Tumaco</div>
+            <div class="brand-sub">Valores • Paz • Convivencia</div>
+          </div>
+        </a>
+        <button class="burger" aria-label="Abrir menú">
+          <svg width="28" height="28" viewBox="0 0 24 24">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <nav class="menu" aria-label="Menú principal">
+          <a href="../index.html">Inicio</a>
+          <a href="../views/nosotros.html">Nosotros</a>
+          <div class="dropdown">
+            <a href="#" id="btnSecciones">Secciones ▾</a>
+            <div id="submenuSecciones" class="dropdown-content">
+              <a href="../views/preescolar.html">Preescolar</a>
+              <a href="../views/primaria.html">Primaria</a>
+            </div>
+          </div>
+          <a href="../views/fqrs.html">FQRPS</a>
+          <a href="../views/contacto.html" class="cta">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="quienes-container">
+      <h1>¿Quiénes somos?</h1>
+      <p>
+        Somos una institución educativa que promueve la formación integral de
+        nuestros estudiantes con valores, disciplina y excelencia académica.
+      </p>
+      <p>
+        Ofrecemos programas de preescolar y primaria, acompañados de
+        metodologías modernas que favorecen el aprendizaje activo.
+      </p>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="num">20+</div>
+          <div class="label">Años de experiencia</div>
+        </div>
+        <div class="kpi">
+          <div class="num">500+</div>
+          <div class="label">Estudiantes actuales</div>
+        </div>
+        <div class="kpi">
+          <div class="num">100%</div>
+          <div class="label">Compromiso con la calidad</div>
+        </div>
+      </div>
+
+      <section class="tabs" data-tabs>
+        <div class="tablist" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="t1" id="b1">
+            Metodología
+          </button>
+          <button role="tab" aria-selected="false" aria-controls="t2" id="b2">
+            Valores
+          </button>
+          <button role="tab" aria-selected="false" aria-controls="t3" id="b3">
+            Proyectos
+          </button>
+        </div>
+        <div
+          id="t1"
+          class="tabpanel active"
+          role="tabpanel"
+          aria-labelledby="b1"
+        >
+          <p>
+            Nuestra metodología se basa en el aprendizaje activo, proyectos
+            integrados y actividades lúdicas para fortalecer el conocimiento.
+          </p>
+        </div>
+        <div id="t2" class="tabpanel" role="tabpanel" aria-labelledby="b2">
+          <p>
+            Formamos estudiantes con valores como respeto, solidaridad,
+            responsabilidad y liderazgo.
+          </p>
+        </div>
+        <div id="t3" class="tabpanel" role="tabpanel" aria-labelledby="b3">
+          <p>
+            Contamos con proyectos de ciencia, cultura y deporte que
+            complementan la formación integral.
+          </p>
+        </div>
+      </section>
+
+      <h2>Instalaciones</h2>
+      <p>Ofrecemos aulas sanas y seguras</p>
+      <div class="gallery">
+        <img src="assets/coliseo.jpg" alt="Coliseo" />
+        <img src="assets/lab.jpg" alt="Laboratorio" />
+        <img src="assets/biblioteca.jpg" alt="Biblioteca" />
+        <img src="assets/cancha.jpg" alt="Cancha" />
+      </div>
+
+      <a href="contacto.html" class="btn">Contáctanos</a>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container cols">
+        <div class="col">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              margin-bottom: 0.5rem;
+            "
+          >
+            <img src="assets/logo.svg" alt="" width="36" height="36" />
+            <strong>Colegio Praga</strong>
+          </div>
+          <small>Dirección. Barrio Miramar Cs 70 Esquina</small><br />
+          <small>Celular Secretaría 1: +57 (301) 326 6362 (Solo Whatsapp)</small
+          ><br />
+          <small>Celular Secretaría 2: +57 (301) 326 6362 (Solo Whatsapp)</small
+          ><br />
+          <small>correo: contacto@colegiopraga.edu.co</small>
+        </div>
+        <div class="col">
+          <strong>Enlaces</strong><br />
+          <a href="noticias.html">Noticias</a> •
+          <a href="nosotros.html">Nosotros</a>
+        </div>
+        <div class="col">
+          <strong>Horarios</strong><br />
+          <small>Lunes a Viernes: 7:00am–12:00pm 1:00pm-6:30pm</small><br />
+          <small>Jornadas: Mañana y Tarde</small>
+        </div>
+      </div>
+      <div class="container" style="margin-top: 1rem">
+        <small
+          >© <span id="year"></span> Colegio Praga. Todos los derechos
+          reservados.</small
+        >
+      </div>
+    </footer>
+
+    <script>
+      // Tabs accesibles
+      document.querySelectorAll("[data-tabs]").forEach((tabs) => {
+        const buttons = tabs.querySelectorAll('[role="tab"]');
+        const panels = tabs.querySelectorAll('[role="tabpanel"]');
+        function activate(idx) {
+          buttons.forEach((b, i) => b.setAttribute("aria-selected", i === idx));
+          panels.forEach((p, i) => p.classList.toggle("active", i === idx));
+        }
+        buttons.forEach((btn, i) => {
+          btn.addEventListener("click", () => activate(i));
+          btn.addEventListener("keydown", (e) => {
+            const current = Array.from(buttons).indexOf(document.activeElement);
+            if (e.key === "ArrowRight") {
+              buttons[(current + 1) % buttons.length].focus();
+            }
+            if (e.key === "ArrowLeft") {
+              buttons[(current - 1 + buttons.length) % buttons.length].focus();
+            }
+          });
+        });
+      });
+
+      // Año dinámico footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Burger menú
+      const burger = document.querySelector(".burger");
+      const menu = document.querySelector(".menu");
+      burger.addEventListener("click", () => {
+        menu.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
